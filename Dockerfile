@@ -3,9 +3,9 @@
 FROM --platform=linux/amd64 node:22.23.4-bookworm-slim@sha256:aaa4b5baf1ecff3b283486bb1f90405cdda225a3e6f79660d2c559fa510a7292 AS base
 
 FROM base AS builder
-ARG UPSTREAM_VERSION=0.5.123
-ARG UPSTREAM_PACKAGE_VERSION=0.5.123
-ARG UPSTREAM_COMMIT=5ae63d22847e07042e235b40e1d926b65e509013
+ARG UPSTREAM_VERSION=0.5.128
+ARG UPSTREAM_PACKAGE_VERSION=0.5.128
+ARG UPSTREAM_COMMIT=1f3117cd4102fa576654301a7d7f7b207361492b
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git python3 python3-venv make g++ \
@@ -28,8 +28,8 @@ RUN node /opt/apply-responses-role.mjs
 WORKDIR /app/code
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY tests/check-lint-deps.cjs /opt/check-lint-deps.cjs
-# GHSA-g3hv-75wg-m249: patch only the affected lint-tooling dependency.
-RUN npm pkg set 'overrides.@typescript-eslint/typescript-estree.minimatch=11.0.1' \
+# Keep the lint-tooling override scoped and patched for current minimatch advisories.
+RUN npm pkg set 'overrides.@typescript-eslint/typescript-estree.minimatch=11.0.8' \
 && npm install && npm audit --audit-level=moderate \
 && node /opt/check-lint-deps.cjs && npm run build
 

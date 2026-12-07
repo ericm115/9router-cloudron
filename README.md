@@ -43,7 +43,7 @@ cloudron install
 | Component | Detail |
 |-----------|--------|
 | Upstream | https://github.com/decolua/9router |
-| Upstream version | v0.5.123 (commit `5ae63d22847e07042e235b40e1d926b65e509013`) |
+| Upstream version | v0.5.128 (commit `1f3117cd4102fa576654301a7d7f7b207361492b`) |
 | Base image | Official Node 22.23.4, Debian bookworm-slim (linux/amd64) |
 | License | MIT |
 | Port | 20128 |
@@ -79,10 +79,11 @@ Run `node tests/check-responses-role.mjs PATH_TO_PINNED_OPEN_SSE` against the
 text, reasoning, parallel tool calls, errors, and duplicate patch rejection.
 A live LibreChat tool-call check is still required to confirm the fix for a deployed instance.
 
-Package 0.4.14 also overrides only the lint tooling's transitive `minimatch` to
-11.0.1 for [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+This package overrides only the lint tooling's transitive `minimatch` to
+11.0.8, which also addresses [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw)
+and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4).
 The build runs `npm audit --audit-level=moderate` before compiling; upstream
-9Router is pinned to the v0.5.123 tag commit. Its upstream package declares 0.5.123. The build verifies the declared version without rewriting upstream's manifest.
+9Router is pinned to the v0.5.128 tag commit. Its upstream package declares 0.5.128. The build verifies the declared version without rewriting upstream's manifest.
 
 ## Build policy
 

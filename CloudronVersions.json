@@ -1,6 +1,51 @@
 {
   "stable": true,
   "versions": {
+    "0.4.18": {
+      "creationDate": "Mon, 07 Dec 2026 14:43:27 GMT",
+      "manifest": {
+        "addons": {
+          "localstorage": {},
+          "oidc": {
+            "loginRedirectUri": "/api/auth/oidc/callback",
+            "logoutRedirectUri": "/",
+            "tokenSignatureAlgorithm": "RS256"
+          }
+        },
+        "author": "decolua",
+        "changelog": "* Update upstream to v0.5.128 (1f3117cd4102fa576654301a7d7f7b207361492b)\n* Add pytest and Go test output filters and OAuth connection reconnect\n* Update the scoped lint-tooling minimatch override to 11.0.8\n* Preserve LibreChat assistant-role fix, Ponytail v5.3.3, Headroom and Cloudron integration\n",
+        "contactEmail": "vrobm@users.noreply.github.com",
+        "description": "Routes requests across 40+ AI providers with RTK token saving, multi-account round-robin, MITM proxy, and a unified dashboard. Free providers: Kiro AI (Claude 4.5 unlimited) and OpenCode Free (no auth).",
+        "dockerImage": "docker.io/emoralesjw/9router:0.4.18",
+        "documentationUrl": "https://github.com/decolua/9router/blob/master/README.md",
+        "healthCheckPath": "/",
+        "httpPort": 20128,
+        "icon": "file://icon.png",
+        "iconUrl": "https://raw.githubusercontent.com/decolua/9router/master/images/9router.png",
+        "id": "com.toldyouso.9router",
+        "manifestVersion": 2,
+        "mediaLinks": [
+          "https://raw.githubusercontent.com/decolua/9router/master/images/9router.png",
+          "https://raw.githubusercontent.com/decolua/9router/master/images/fusion-combo-ui.png"
+        ],
+        "memoryLimit": 2147483648,
+        "minBoxVersion": "9.1.0",
+        "packagerName": "ericm115 (updated fork; original package by Robi)",
+        "packagerUrl": "https://github.com/ericm115",
+        "postInstallMessage": "Open https://<your-app-domain>/dashboard — login with your Cloudron account (OIDC) or use default password: 123456. MITM proxy auto-starts on port 8443 for token optimization.",
+        "tagline": "AI router and token saver for coding tools",
+        "tags": [
+          "ai",
+          "agent"
+        ],
+        "title": "9Router",
+        "upstreamVersion": "0.5.128",
+        "version": "0.4.18",
+        "website": "https://github.com/decolua/9router"
+      },
+      "publishState": "published",
+      "ts": "Mon, 07 Dec 2026 14:43:27 GMT"
+    },
     "0.4.17": {
       "creationDate": "Tue, 24 Nov 2026 21:44:48 GMT",
       "manifest": {

@@ -7,7 +7,7 @@ const { createRequire } = require('node:module');
 const rootRequire = createRequire(path.join(process.cwd(), 'package.json'));
 const parserRequire = createRequire(rootRequire.resolve('@typescript-eslint/typescript-estree/package.json'));
 const { minimatch } = parserRequire('minimatch');
-assert.equal(parserRequire('minimatch/package.json').version, '11.0.1');
+assert.equal(parserRequire('minimatch/package.json').version, '11.0.8');
 assert.ok(minimatch('src/index.ts', '**/*.ts'));
 assert.ok(!minimatch('src/index.js', '**/*.ts'));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), '9router-lint-'));

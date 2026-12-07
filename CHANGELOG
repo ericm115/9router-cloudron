@@ -1,3 +1,9 @@
+[0.4.18]
+* Update upstream to v0.5.128 (1f3117cd4102fa576654301a7d7f7b207361492b)
+* Add pytest and Go test output filters and OAuth connection reconnect
+* Update the scoped lint-tooling minimatch override to 11.0.8
+* Preserve LibreChat assistant-role fix, Ponytail v5.3.3, Headroom and Cloudron integration
+
 [0.4.17]
 * Update upstream to v0.5.123 (5ae63d22847e07042e235b40e1d926b65e509013)
 * The upstream package now reports 0.5.123 instead of 0.5.116
