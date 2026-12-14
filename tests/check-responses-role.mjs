@@ -72,5 +72,5 @@ for (const events of [
 assert.ok(hasValuableContent({ choices: [{ delta: { role: 'assistant' } }] }, 'openai'),
   'The real stream filter must also retain role-only opening chunks');
 const dockerfile = await readFile('Dockerfile', 'utf8');
-assert.ok(dockerfile.indexOf('RUN node /opt/apply-responses-role.mjs') < dockerfile.indexOf('&& npm install && npm audit'));
+assert.ok(dockerfile.indexOf('RUN node /opt/apply-responses-role.mjs') < dockerfile.indexOf('RUN npm install && npm audit'));
 console.log('Responses assistant-role regression checks OK');

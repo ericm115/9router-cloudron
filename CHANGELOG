@@ -1,3 +1,8 @@
+[0.4.19]
+* Update upstream to v0.6.2 (467e8ed720641e9fb1fbb22545c56036c10078be)
+* Include per-key usage limits, dashboard updates and provider fixes
+* Use upstream patched minimatch and preserve the Cloudron integrations
+
 [0.4.18]
 * Update upstream to v0.5.128 (1f3117cd4102fa576654301a7d7f7b207361492b)
 * Add pytest and Go test output filters and OAuth connection reconnect

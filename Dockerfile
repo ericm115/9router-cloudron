@@ -3,9 +3,9 @@
 FROM --platform=linux/amd64 node:22.23.4-bookworm-slim@sha256:aaa4b5baf1ecff3b283486bb1f90405cdda225a3e6f79660d2c559fa510a7292 AS base
 
 FROM base AS builder
-ARG UPSTREAM_VERSION=0.5.128
-ARG UPSTREAM_PACKAGE_VERSION=0.5.128
-ARG UPSTREAM_COMMIT=1f3117cd4102fa576654301a7d7f7b207361492b
+ARG UPSTREAM_VERSION=0.6.2
+ARG UPSTREAM_PACKAGE_VERSION=0.6.2
+ARG UPSTREAM_COMMIT=467e8ed720641e9fb1fbb22545c56036c10078be
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git python3 python3-venv make g++ \
@@ -28,9 +28,8 @@ RUN node /opt/apply-responses-role.mjs
 WORKDIR /app/code
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY tests/check-lint-deps.cjs /opt/check-lint-deps.cjs
-# Keep the lint-tooling override scoped and patched for current minimatch advisories.
-RUN npm pkg set 'overrides.@typescript-eslint/typescript-estree.minimatch=11.0.8' \
-&& npm install && npm audit --audit-level=moderate \
+# Keep the upstream minimatch override and audit the resolved dependency tree.
+RUN npm install && npm audit --audit-level=moderate \
 && node /opt/check-lint-deps.cjs && npm run build
 
 # Next tracing omits these lazy createRequire dependencies (upstream issue #5245).
@@ -55,9 +54,6 @@ WORKDIR /app/code
 # Keep the venv at the same absolute path and on the same Debian/Python base.
 COPY --from=builder /opt/headroom /opt/headroom
 COPY --from=builder /app/code/.next/standalone ./
-COPY --from=builder /app/code/.next/static ./.next/static
-COPY --from=builder /app/code/public ./public
-COPY --from=builder /app/code/custom-server.js ./custom-server.js
 COPY --from=builder /app/code/open-sse ./open-sse
 # MITM runs as a child process; standalone tracing omits its source and deps.
 COPY --from=builder /app/code/src/mitm ./src/mitm

@@ -31,5 +31,5 @@ assert.ok(PONYTAIL_PROMPTS.ultra.includes('before building, push back'));
 assert.ok(PONYTAIL_PROMPTS.lite.includes('let the user pick'));
 const dockerfile = await readFile('Dockerfile', 'utf8');
 const copy = dockerfile.indexOf('COPY overrides/ponytailPrompt.js overrides/ponytail.LICENSE /app/code/open-sse/rtk/');
-assert.ok(copy >= 0 && copy < dockerfile.indexOf('&& npm install && npm audit'));
+assert.ok(copy >= 0 && copy < dockerfile.indexOf('RUN npm install && npm audit'));
 console.log('Ponytail prompt and build wiring checks OK');
