@@ -1,3 +1,8 @@
+[0.4.20]
+* Update upstream to v0.6.3 (44e0aa4ffabc1ea8665b12a5de2a5bfb127a9cfd)
+* Add named token-saver prompt presets and improve dashboard performance
+* Preserve LibreChat assistant-role support, Ponytail, Headroom and Cloudron integration
+
 [0.4.19]
 * Update upstream to v0.6.2 (467e8ed720641e9fb1fbb22545c56036c10078be)
 * Include per-key usage limits, dashboard updates and provider fixes

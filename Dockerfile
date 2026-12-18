@@ -3,9 +3,9 @@
 FROM --platform=linux/amd64 node:22.23.4-bookworm-slim@sha256:aaa4b5baf1ecff3b283486bb1f90405cdda225a3e6f79660d2c559fa510a7292 AS base
 
 FROM base AS builder
-ARG UPSTREAM_VERSION=0.6.2
-ARG UPSTREAM_PACKAGE_VERSION=0.6.2
-ARG UPSTREAM_COMMIT=467e8ed720641e9fb1fbb22545c56036c10078be
+ARG UPSTREAM_VERSION=0.6.3
+ARG UPSTREAM_PACKAGE_VERSION=0.6.3
+ARG UPSTREAM_COMMIT=44e0aa4ffabc1ea8665b12a5de2a5bfb127a9cfd
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git python3 python3-venv make g++ \
