@@ -43,7 +43,7 @@ cloudron install
 | Component | Detail |
 |-----------|--------|
 | Upstream | https://github.com/decolua/9router |
-| Upstream version | v0.6.3 (commit `44e0aa4ffabc1ea8665b12a5de2a5bfb127a9cfd`) |
+| Upstream version | v0.6.5 (commit `e6214d74f5830fb8f2301cdf449d471031f0e154`) |
 | Base image | Official Node 22.23.4, Debian bookworm-slim (linux/amd64) |
 | License | MIT |
 | Port | 20128 |
@@ -81,7 +81,7 @@ A live LibreChat tool-call check is still required to confirm the fix for a depl
 
 The build uses the pinned upstream package's scoped minimatch override (^11.0.12).
 The build runs `npm audit --audit-level=moderate` before compiling; upstream
-9Router is pinned to the v0.6.3 tag commit. Its upstream package declares 0.6.3. The build verifies the declared version without rewriting upstream's manifest.
+9Router is pinned to the v0.6.5 tag commit. Its upstream package declares 0.6.5. The build verifies the declared version without rewriting upstream's manifest.
 
 ## Build policy
 

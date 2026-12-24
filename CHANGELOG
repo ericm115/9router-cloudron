@@ -1,3 +1,8 @@
+[0.4.21]
+* Update upstream to v0.6.5 (e6214d74f5830fb8f2301cdf449d471031f0e154)
+* Add Jina Search, provider catalog caching and configurable reasoning replay
+* Preserve LibreChat assistant-role support, Ponytail, Headroom and Cloudron integration
+
 [0.4.20]
 * Update upstream to v0.6.3 (44e0aa4ffabc1ea8665b12a5de2a5bfb127a9cfd)
 * Add named token-saver prompt presets and improve dashboard performance
